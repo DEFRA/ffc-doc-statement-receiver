@@ -10,11 +10,10 @@ services:
     depends_on:
       - ffc-doc-statement-receiver-redis
     ports:
-      - "3022:3022"
-      - "9235:9229"
+      - "127.0.0.1:3022:3022"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-doc-statement-azurite:10000/devstoreaccount1;
 
@@ -22,11 +21,11 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10058:10000"
+      - "127.0.0.1:10058:10000"
 
   ffc-doc-statement-receiver-redis:
     ports:
-      - "6380:6379"
+      - "127.0.0.1:6380:6379"
     volumes:
       - redis_data:/data
     command: redis-server --dir /data --save 5 1
